@@ -1,0 +1,7 @@
+# Overview
+
+A producer runs as a daemon in a Linux machine. On startup, it spawns multiple collector threads. Each collector thread collects one kind of data and sends it to a destination. A special destination is the local cache, where data is saved as files on disk temporarily and later sent to the real destination by a pusher. A pusher is a special child process that pushes data in local cache to the destination. The local cache is useful in a situation where the destination is not reachable and the data is kept locally and not lost. Then when the destination is back online, cached data is then pushed to the destination.
+
+A collector consists of an input, a parser (optional) and an output, as depicted below.
+![collector](https://docs.google.com/drawings/d/1oJt1qpyHTO9VkGhCv1SpwdBRFampZso20cnHw4w9E2k/pub?w=960&h=720)
+The input reads in data, at a fixed interval. Then a parser parses the input data to our desired format, and writes it to the output. But if the input generates the desired format, there is no need to use a parser. Each of them is pluggable. The system has built-in modules that do generic jobs. In special cases a user-defined class is written and used. Details are in configuration page.
